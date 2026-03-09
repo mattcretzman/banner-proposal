@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude × TripleSeat — Banner Venues AI Plan</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0f1f3d;
+      --navy-mid: #1b2a4a;
+      --blue: #2563eb;
+      --blue-light: #3b82f6;
+      --blue-pale: #eff6ff;
+      --gold: #f59e0b;
+      --gold-light: #fef3c7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f8fafc;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--navy);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(37,99,235,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 80% at 10% 80%, rgba(245,158,11,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 64px 32px 72px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(37,99,235,0.2);
+      border: 1px solid rgba(59,130,246,0.3);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(40px, 6vw, 68px);
+      line-height: 1.08;
+      color: var(--white);
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: #93c5fd;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: #94a3b8;
+      max-width: 560px;
+      margin-bottom: 0;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 36px;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    .meta-item svg {
+      color: var(--blue-light);
+      flex-shrink: 0;
+    }
+
+    /* ── VIDEO SECTION ── */
+    .video-section {
+      background: var(--navy-mid);
+      padding: 0 32px 64px;
+    }
+
+    .video-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      transform: translateY(-40px);
+    }
+
+    .video-card {
+      background: #0f1f3d;
+      border: 1px solid rgba(59,130,246,0.2);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.04),
+        0 32px 80px rgba(0,0,0,0.5),
+        0 0 60px rgba(37,99,235,0.15);
+    }
+
+    .video-header {
+      padding: 14px 20px;
+      background: rgba(255,255,255,0.03);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-r { background: #ef4444; }
+    .dot-y { background: #f59e0b; }
+    .dot-g { background: #22c55e; }
+
+    .video-label {
+      margin-left: auto;
+      font-size: 12px;
+      color: #475569;
+      font-weight: 500;
+    }
+
+    .video-embed {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      background: #060f1e;
+    }
+
+    .video-embed iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
+
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: linear-gradient(135deg, #0f1f3d 0%, #1a2f50 100%);
+    }
+
+    .play-btn {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 40px rgba(37,99,235,0.5);
+    }
+
+    .play-btn svg { margin-left: 4px; }
+
+    .placeholder-text {
+      color: #475569;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 32px 100px;
+    }
+
+    /* ── QUOTE BLOCK ── */
+    .quote-block {
+      background: var(--blue-pale);
+      border-left: 4px solid var(--blue);
+      border-radius: 0 12px 12px 0;
+      padding: 28px 32px;
+      margin: 0 0 64px;
+    }
+
+    .quote-block blockquote {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      line-height: 1.5;
+      color: var(--navy-mid);
+      margin-bottom: 12px;
+    }
+
+    .quote-attr {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* ── SECTION TITLES ── */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .section-num {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: var(--navy-mid);
+      color: #93c5fd;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 30px;
+      color: var(--navy-mid);
+      letter-spacing: -0.02em;
+    }
+
+    .section-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 56px 0;
+    }
+
+    /* ── PAIN POINTS ── */
+    .pain-grid {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    .pain-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .pain-left {
+      padding: 16px 20px;
+      background: var(--white);
+      border-right: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .pain-right {
+      padding: 16px 20px;
+      background: #fef9f0;
+      font-size: 13px;
+      color: #92400e;
+    }
+
+    .pain-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding: 10px 20px;
+      background: var(--navy-mid);
+      border-radius: 10px 10px 0 0;
+      margin-bottom: -1px;
+    }
+
+    .pain-header span {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+
+    /* ── PHASES ── */
+    .phases { display: grid; gap: 24px; margin-bottom: 48px; }
+
+    .phase-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--white);
+      transition: box-shadow 0.2s;
+    }
+
+    .phase-card:hover {
+      box-shadow: 0 8px 32px rgba(37,99,235,0.1);
+    }
+
+    .phase-top {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    .phase-num {
+      background: var(--navy-mid);
+      color: var(--white);
+      font-family: 'DM Serif Display', serif;
+      font-size: 28px;
+      padding: 20px 24px;
+      min-width: 70px;
+      text-align: center;
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phase-head {
+      background: var(--blue);
+      flex: 1;
+      padding: 16px 24px;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .phase-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+
+    .phase-timeline {
+      font-size: 12px;
+      color: #bfdbfe;
+      font-weight: 400;
+    }
+
+    .phase-body {
+      padding: 20px 24px;
+    }
+
+    .phase-body p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.65;
+    }
+
+    .phase-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .phase-bullets li {
+      font-size: 14px;
+      color: var(--text);
+      padding-left: 20px;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .phase-bullets li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--blue);
+      font-size: 12px;
+      top: 2px;
+    }
+
+    /* ── CALLOUT ── */
+    .callout {
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin: 24px 0;
+    }
+
+    .callout.gold {
+      background: var(--gold-light);
+      border: 1px solid #fde68a;
+    }
+
+    .callout.blue {
+      background: var(--blue-pale);
+      border: 1px solid #bfdbfe;
+    }
+
+    .callout.green {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+    }
+
+    .callout-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .callout.gold .callout-label { color: #92400e; }
+    .callout.blue .callout-label { color: #1d4ed8; }
+    .callout.green .callout-label { color: #166534; }
+
+    .callout p {
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .callout.gold p { color: #78350f; }
+    .callout.blue p { color: #1e3a8a; }
+    .callout.green p { color: #14532d; }
+
+    /* ── METRICS ── */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .metric-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .metric-before {
+      font-size: 13px;
+      color: #ef4444;
+      margin-bottom: 4px;
+      padding-left: 12px;
+      border-left: 2px solid #fca5a5;
+    }
+
+    .metric-after {
+      font-size: 13px;
+      color: #16a34a;
+      padding-left: 12px;
+      border-left: 2px solid #86efac;
+      font-weight: 500;
+    }
+
+    /* ── NEXT STEPS ── */
+    .steps { display: flex; flex-direction: column; gap: 12px; margin-bottom: 48px; }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .step-num {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--navy-mid);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-text {
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .step-text strong { color: var(--navy-mid); }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--navy);
+      padding: 48px 32px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      color: var(--white);
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .footer-tagline {
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 24px;
+    }
+
+    .footer-contact {
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    .footer-contact a {
+      color: #93c5fd;
+      text-decoration: none;
+    }
+
+    .footer-contact a:hover { text-decoration: underline; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .hero-inner { padding: 48px 20px 56px; }
+      .video-section { padding: 0 16px 48px; }
+      .content { padding: 0 20px 80px; }
+      .pain-item { grid-template-columns: 1fr; }
+      .pain-header { display: none; }
+      .pain-right { border-top: 1px solid var(--border); }
+      .metrics-grid { grid-template-columns: 1fr; }
+      .phase-num { padding: 16px; min-width: 55px; font-size: 22px; }
+    }
+
+    /* ── FADE IN ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">AI Implementation Proposal</div>
+      <h1>Claude <em>×</em> TripleSeat</h1>
+      <p class="hero-sub">A plan to put AI directly on top of the system you already live in — so your team can query, input, and act on CRM data in plain English.</p>
+      <div class="hero-meta">
+        <div class="meta-item">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          March 2026
+        </div>
+        <div class="meta-item">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Knotting Hill Place &amp; Brighton Abbey
+        </div>
+        <div class="meta-item">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Stormbreaker Digital
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO -->
+  <div class="video-section">
+    <div class="video-wrap">
+      <div class="video-card">
+        <div class="video-header">
+          <div class="dot dot-r"></div>
+          <div class="dot dot-y"></div>
+          <div class="dot dot-g"></div>
+          <span class="video-label">Proposal Walkthrough · ~7 min</span>
+        </div>
+        <div class="video-embed">
+          <!-- REPLACE THE src BELOW WITH YOUR HEYGEN SHARE EMBED URL -->
+          <!-- HeyGen embed URL format: https://app.heygen.com/embeds/YOUR_VIDEO_ID -->
+          <iframe
+            src="https://app.heygen.com/embeds/f1615f69456647e1954cdb91ec32b605"
+            title="Banners AI Plan"
+            allow="encrypted-media; fullscreen;"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="content">
+
+    <!-- QUOTE -->
+    <div class="quote-block fade-in">
+      <blockquote>"If there's a way to tie into TripleSeat — that would be the number one most important, most valued thing we could possibly do."</blockquote>
+      <div class="quote-attr">— Zach Banner, Operations · March 3, 2026</div>
+    </div>
+
+    <!-- THE PROBLEM -->
+    <div class="fade-in">
+      <div class="section-label">
+        <div class="section-num">01</div>
+        <div class="section-title">The Problem</div>
+      </div>
+
+      <p style="font-size:15px;color:var(--muted);margin-bottom:24px;line-height:1.7;">Every operational frustration we talked about traces back to the same root cause: the data lives in TripleSeat, but getting to it is painful. Here's what that costs you every week.</p>
+
+      <div class="pain-grid">
+        <div class="pain-header">
+          <span>Pain Point</span>
+          <span>What It Costs</span>
+        </div>
+        <div class="pain-item">
+          <div class="pain-left">Event checklist reviews · 15–20 min each × 10 events/week</div>
+          <div class="pain-right">3+ hours of manual review time weekly</div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-left">Team calls Zach for answers already logged in TripleSeat</div>
+          <div class="pain-right">Zach's time, slow client responses, inconsistent answers</div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-left">Reports require re-entering dates and re-exporting every time</div>
+          <div class="pain-right">No live view — just stale exports and Excel filters</div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-left">Client data entry is inconsistent across staff</div>
+          <div class="pain-right">Bar team, setup crew, floral all working from incomplete data</div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-left">Vendor info for BEOs gathered manually every time</div>
+          <div class="pain-right">Delays, back-and-forth, events going into execution with gaps</div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-left">No way to search discussion history across events</div>
+          <div class="pain-right">8 years of institutional knowledge effectively inaccessible</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- THE SOLUTION -->
+    <div class="fade-in">
+      <div class="section-label">
+        <div class="section-num">02</div>
+        <div class="section-title">The Solution</div>
+      </div>
+
+      <p style="font-size:15px;color:var(--muted);margin-bottom:20px;line-height:1.7;">We build a lightweight MCP (Model Context Protocol) server that connects Claude AI directly to TripleSeat. Your team uses Claude.ai — nothing new to install — and asks questions in plain English. Claude checks TripleSeat in real time and answers.</p>
+
+      <div class="callout green">
+        <div class="callout-label">What it looks like in practice</div>
+        <p>Zach types: <strong>"What's the beverage package for the Martinez wedding this Saturday?"</strong> — Claude checks TripleSeat in real time and responds with the package, guest count, event details, and a staffing note. No export. No Excel. No calling anyone.</p>
+      </div>
+
+      <div class="callout blue" style="margin-top:16px;">
+        <div class="callout-label">Read AND Write</div>
+        <p>We're not just giving Claude read access. Your team will also use Claude to <strong>input data into TripleSeat</strong> — consistently, completely, every time. Claude doesn't skip fields when it's in a hurry.</p>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- PHASES -->
+    <div class="fade-in">
+      <div class="section-label">
+        <div class="section-num">03</div>
+        <div class="section-title">Implementation Plan</div>
+      </div>
+
+      <div class="phases">
+        <div class="phase-card">
+          <div class="phase-top">
+            <div class="phase-num">1</div>
+            <div class="phase-head">
+              <div class="phase-title">MCP Server Build &amp; Read Access</div>
+              <div class="phase-timeline">Weeks 1–2 · Foundation</div>
+            </div>
+          </div>
+          <div class="phase-body">
+            <p>Stand up the TripleSeat MCP server with full read access. By the end of week two, your team is asking Claude real questions and getting live answers straight from your CRM.</p>
+            <ul class="phase-bullets">
+              <li>TripleSeat MCP server deployed, OAuth 2.0 authenticated (future-proofed before July 1 deadline)</li>
+              <li>10 read tools live: events, leads, contacts, bookings, availability, discussion threads, reports</li>
+              <li>Claude.ai workspace configured for the Banner team</li>
+              <li>Test session with Zach to validate real-world queries</li>
+            </ul>
+            <div class="callout gold" style="margin-top:16px;">
+              <div class="callout-label">Data quality heads-up</div>
+              <p>Phase 1 will surface incomplete records in TripleSeat. That's the point — every gap Claude can't answer is a gap now visible and fixable. Plan for a brief data cleanup sprint in week 2.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase-card">
+          <div class="phase-top">
+            <div class="phase-num">2</div>
+            <div class="phase-head">
+              <div class="phase-title">Write Access &amp; AI-Assisted Data Entry</div>
+              <div class="phase-timeline">Weeks 3–4 · Operational Lift</div>
+            </div>
+          </div>
+          <div class="phase-body">
+            <p>Extend the server with write capabilities. Staff uses Claude to input event details — Claude populates every field consistently, every time, with a confirmation step before committing.</p>
+            <ul class="phase-bullets">
+              <li>7 write tools live: create/update leads, events, contacts, bookings, add discussions</li>
+              <li>Confirmation workflow: Claude proposes → user confirms → TripleSeat updated</li>
+              <li>Staff training: how to dictate event details to Claude instead of manual entry</li>
+              <li>New lead workflow end-to-end: inquiry in → Claude logs → team notified</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase-card">
+          <div class="phase-top">
+            <div class="phase-num">3</div>
+            <div class="phase-head">
+              <div class="phase-title">Webhooks &amp; Proactive Automation</div>
+              <div class="phase-timeline">Weeks 5–6 · Intelligence Layer</div>
+            </div>
+          </div>
+          <div class="phase-body">
+            <p>Claude stops waiting to be asked and starts acting on events in real time. TripleSeat notifies Claude the moment things happen.</p>
+            <ul class="phase-bullets">
+              <li>New lead webhook: instant availability check + budget flag + team notification</li>
+              <li>48-hour response monitor: flags any client thread with no reply</li>
+              <li>BEO completeness checker: validates all required fields on status change</li>
+              <li>Weekly digest: plain-English summary of the week ahead sent to leadership</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase-card">
+          <div class="phase-top">
+            <div class="phase-num">4</div>
+            <div class="phase-head">
+              <div class="phase-title">Reporting &amp; Business Intelligence</div>
+              <div class="phase-timeline">Weeks 7–8 · Visibility</div>
+            </div>
+          </div>
+          <div class="phase-body">
+            <p>Replace static exports with live conversational reporting. Ask Claude the question, get the answer — with context.</p>
+            <ul class="phase-bullets">
+              <li>"What's our YTD revenue versus last year at this point?"</li>
+              <li>"How many leads converted to booked this quarter?"</li>
+              <li>"Which events next month are missing vendor confirmations?"</li>
+              <li>Real-time cross-venue availability view for both properties</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- SUCCESS METRICS -->
+    <div class="fade-in">
+      <div class="section-label">
+        <div class="section-num">04</div>
+        <div class="section-title">What Success Looks Like</div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">Time to answer event questions</div>
+          <div class="metric-before">~10 min (find Zach, wait for response)</div>
+          <div class="metric-after">Under 30 seconds</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">BEO field completion at 30-day mark</div>
+          <div class="metric-before">~70% (gaps patched by memory)</div>
+          <div class="metric-after">95%+ with AI-assisted entry</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Checklist review time per event</div>
+          <div class="metric-before">15–20 minutes manual review</div>
+          <div class="metric-after">Under 5 min with Claude pre-validation</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Client response time</div>
+          <div class="metric-before">Occasional 3-day slips</div>
+          <div class="metric-after">Zero threads &gt;48 hrs (webhook-monitored)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Lead-to-CRM logging speed</div>
+          <div class="metric-before">Same-day if remembered</div>
+          <div class="metric-after">Real-time on inquiry receipt</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Zach interruptions (black &amp; white Qs)</div>
+          <div class="metric-before">Constant — team's default is to call</div>
+          <div class="metric-after">60%+ reduction within 60 days</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- NEXT STEPS -->
+    <div class="fade-in">
+      <div class="section-label">
+        <div class="section-num">05</div>
+        <div class="section-title">Next Steps</div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text"><strong>Zach confirms TripleSeat API access</strong> — verify your account has API credentials enabled and pull the API key. That's the starting gun.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text"><strong>Confirm Claude.ai accounts</strong> — determine whether existing accounts cover the team or if a Team plan makes more sense.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>Kickoff call with Matt</strong> — 60 minutes to walk through Phase 1 scope, answer any questions, and start the build.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-text"><strong>Phase 1 demo in 2 weeks</strong> — Zach asks real questions, gets live TripleSeat data back through Claude. That's the moment.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-logo">Stormbreaker Digital</div>
+    <div class="footer-tagline">AI Implementation · Strategy · Build</div>
+    <div class="footer-contact">
+      Questions? Reach out directly —
+      <a href="mailto:matt@stormbreakerdigital.com">matt@stormbreakerdigital.com</a>
+    </div>
+  </div>
+
+  <script>
+    // Fade-in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(el => {
+        if (el.isIntersecting) {
+          el.target.classList.add('visible');
+          observer.unobserve(el.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
